@@ -2,6 +2,7 @@ import logging
 import asyncio
 import aiohttp
 import re
+import os
 from aiogram import Bot, Dispatcher, F, types
 from aiogram.client.default import DefaultBotProperties
 from aiogram.filters import Command
@@ -18,7 +19,8 @@ from aiogram.types import (
 from aiogram.utils.keyboard import ReplyKeyboardBuilder
 
 # ---------------- SOZLAMALAR (CONFIG) ----------------
-API_TOKEN = "8661047983:AAGJ5s7RlZ-siKTglkYlWlDCAzELRx-ALx8"
+# Railway Environment Variable dan oladi, topa olmasa shu yerdagi tokenni ishlatadi
+API_TOKEN = os.getenv("BOT_TOKEN", "8661047983:AAGJ5s7RlZ-siKTglkYlWlDCAzELRx-ALx8")
 
 # Telegram Stars narxi (taxminan $0.02 atrofida, o'zgarmas qilib olinadi yoki admin o'zgartiradi)
 STARS_PRICE_USD = 0.022
